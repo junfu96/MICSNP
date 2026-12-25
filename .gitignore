@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.npy
+*.npz
+*.png
+*.log
+results/*
+!results/.gitkeep
+ablation/*
+!ablation/.gitkeep
+image/*
+!image/.gitkeep
+cache/*
+!cache/.gitkeep

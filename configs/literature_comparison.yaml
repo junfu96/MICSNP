@@ -1,0 +1,73 @@
+project:
+  name: MICSNP-Literature-Comparison
+  seed: 2026
+  device: auto
+
+data:
+  root: dataset
+  cache_dir: cache
+  input_len: 96
+  metric_primary: normalized
+  pems_channel: 0
+  weather_deduplicate: true
+  num_workers: 0
+  # Official long-term forecasting split for ETT; 70/10/20 for most others;
+  # PEMS08 uses 60/20/20.
+  split_protocol: benchmark
+
+model:
+  neurons: 8
+  heads: 4
+  neighbors: 16
+  pearson_threshold: 0.2
+  interaction_prior_strength: 0.5
+  interaction_mode: dynamic   # dynamic | static_pearson
+  compensation_strength: 1.0
+  allocation_prior: 0.5      # prior probability for interaction compensation
+  use_temporal_encoder: true
+  dropout: 0.1
+
+training:
+  epochs: 30
+  patience: 7
+  learning_rate: 0.001
+  weight_decay: 0.0
+  grad_clip: 1.0
+  main_repeats: 5
+  ablation_repeats: 3
+  batch_size_default: 32
+  batch_sizes:
+    ETTh1: 32
+    ETTh2: 32
+    ETTm1: 32
+    ETTm2: 32
+    Exchange: 32
+    Weather: 16
+    Traffic: 8
+    Solar-Energy: 16
+    PEMS08: 8
+    Electricity: 8
+    Flight: 32
+  amp: false
+
+experiments:
+  main_horizons:
+    default: [96, 192, 336, 720]
+    PEMS08: [12, 24, 48, 96]
+    Flight: [96, 192, 336, 720]
+  structural_all_horizons: true
+  sensitivity_horizons: [96]
+  sensitivity_all_horizons: false
+  neurons: [4, 8, 16, 32]
+  neighbors: [4, 8, 16, 32]
+  heads: [1, 2, 4, 8]
+  pearson_thresholds: [0.0, 0.1, 0.2, 0.3, 0.4]
+  learning_rates: [0.0001, 0.0005, 0.001, 0.002]
+  compensation_strengths: [0.25, 0.5, 0.75, 1.0, 1.25]
+  allocation_priors: [0.25, 0.5, 0.75]
+
+paths:
+  models: models/checkpoints
+  results: results
+  ablation: ablation
+  image: image
