@@ -5,7 +5,7 @@ Interaction-Compensated Spiking Neural Systems for Multivariate Time Series Fore
 
 ```text
 ├── models/
-│   ├── micsnp_v2.py
+│   ├── micsnp.py
 │   └── checkpoints/
 │
 ├── configs/
